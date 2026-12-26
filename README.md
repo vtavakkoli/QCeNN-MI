@@ -432,3 +432,13 @@ adds real-Julia quantum signal processing, signed filtering, finite phase error,
 matched compiled circuits and an explicit readout/latency cost model. Its ideal
 query separation is relative to the original recurrent channel; device timings
 and an end-to-end quantum advantage remain unmeasured.
+
+## MQSS Qiskit execution
+
+Install with `python -m pip install -e '.[mqss]'`. Run `qcenn-mqss --size 2 --shots 1024 --output local.json` for a credential-free Aer rehearsal. For remote use, provide MQSS_TOKEN through your environment or secret manager. Keep job reports private if backend names or job IDs are sensitive.
+
+1. Run `qcenn-mqss --list` to discover accessible online resources.
+2. Select an authorized device and check the shot budget. Only `qcenn-mqss --submit RESOURCE --size 2 --shots 1024 --output measured.json` sends a job. Replace RESOURCE with its exact name. The provider may offer simulators too.
+3. Save the job ID printed to stderr. A polling timeout leaves the job with the provider. Check its status before retrying.
+
+This uses the compact inverse-action dense SPD fixture with a reference uncompute and measured ancillas. The JSON reports pre-routing depth, raw counts, acceptance, conditional echo return and intervals. The echo includes verification and readout errors. It cannot certify state fidelity or quantum advantage. MQSS performs final mapping. See the [adapter guide](https://munich-quantum-software-stack.github.io/MQSS-Interfaces/qiskit/user_guide/getting_started/).
