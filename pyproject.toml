@@ -44,9 +44,11 @@ dev = [
 ]
 
 analysis = ["matplotlib>=3.9,<4.0"]
+mqss = ["mqss-qiskit>=0.2.2,<1"]
 
 [project.scripts]
 qcenn-mi = "qcenn_mi.cli:main"
+qcenn-mqss = "qcenn_mi.mqss_runner:main"
 
 [project.urls]
 Homepage = "https://github.com/vtavakkoli/QCeNN-MI"
